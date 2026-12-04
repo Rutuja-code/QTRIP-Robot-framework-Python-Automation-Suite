@@ -1,0 +1,52 @@
+name: Robot Framework tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  robot-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      CHROME_OPTIONS: 'add_argument("--headless=new");add_argument("--no-sandbox");add_argument("--disable-dev-shm-usage")'
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Set up Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run Robot Framework tests
+        run: robot --outputdir results tests
+
+      - name: Convert Robot output to JUnit
+        if: always()
+        run: |
+          if [ -f results/output.xml ]; then
+            rebot --nostatusrc --output NONE --log NONE --report NONE \
+              --outputdir results --xunit xunit.xml results/output.xml
+          fi
+
+      - name: Upload Robot Framework reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-framework-reports
+          path: results/
+          if-no-files-found: warn

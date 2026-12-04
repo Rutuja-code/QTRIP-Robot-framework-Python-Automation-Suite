@@ -42,3 +42,14 @@ Page locators and user actions live in
 [`resources/pages/auth_page.resource`](resources/pages/auth_page.resource);
 shared browser settings and test-data setup live in
 [`resources/common.resource`](resources/common.resource).
+
+## GitHub Actions
+
+The [Robot Framework workflow](.github/workflows/robot-tests.yml) runs the
+suite on GitHub-hosted Ubuntu runners with headless Chrome whenever code is
+pushed or a pull request is opened. It can also be started manually from the
+repository's **Actions** tab. Each run uploads the Robot Framework HTML/XML
+reports and a JUnit XML report as an artifact, including when tests fail.
+
+The runner needs network access to the QTrip QA site. The registration test
+creates a uniquely named account for each run.

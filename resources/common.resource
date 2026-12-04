@@ -5,6 +5,7 @@ Library    String
 *** Variables ***
 ${BASE_URL}    https://qtripdynamic-qa-frontend.vercel.app
 ${BROWSER}     chrome
+${CHROME_OPTIONS}    %{CHROME_OPTIONS=}
 
 *** Keywords ***
 Create Unique Test Credentials
@@ -13,9 +14,17 @@ Create Unique Test Credentials
     Set Suite Variable    \${TEST_PASSWORD}    RobotPass123!
 
 Start Browser
-    Open Browser    ${BASE_URL}    ${BROWSER}
+    IF    $CHROME_OPTIONS
+        Open Browser    ${BASE_URL}    ${BROWSER}    options=${CHROME_OPTIONS}
+    ELSE
+        Open Browser    ${BASE_URL}    ${BROWSER}
+    END
     Set Selenium Implicit Wait    2s
-    Maximize Browser Window
+    IF    $CHROME_OPTIONS
+        Set Window Size    1920    1080
+    ELSE
+        Maximize Browser Window
+    END
 
 Stop Browser
     Close All Browsers

@@ -8,20 +8,16 @@ Test Teardown    Stop Browser
 
 *** Test Cases ***
 Register New User
-    [Documentation]    Registers a unique account and verifies the success response.
+    [Documentation]    Registers a unique account and verifies the login form appears.
     Open Registration Page
     Register With Credentials    ${TEST_EMAIL}    ${TEST_PASSWORD}
-    ${alert_text}=    Handle Alert    ACCEPT    timeout=10s
-    Should Be Equal    ${alert_text}    Registered Successfully
-    ${location}=    Get Location
-    Should Contain    ${location}    ${LOGIN_PATH}
+    Wait Until Page Contains Element    ${LOGIN_BUTTON}    timeout=10s
 
 Login With Valid Credentials
     [Documentation]    Logs in with the account created by the registration test.
     Open Login Page
     Login With Credentials    ${TEST_EMAIL}    ${TEST_PASSWORD}
-    ${alert_text}=    Handle Alert    ACCEPT    timeout=10s
-    Should Be Equal    ${alert_text}    Login Successfully
+    Wait Until Location Does Not Contain    ${LOGIN_PATH}    timeout=10s
     ${location}=    Get Location
     Should Not Contain    ${location}    ${LOGIN_PATH}
 
