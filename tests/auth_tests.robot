@@ -19,7 +19,14 @@ Login With Valid Credentials
     Login With Credentials    ${TEST_EMAIL}    ${TEST_PASSWORD}
     Wait Until Location Does Not Contain    ${LOGIN_PATH}    timeout=10s
     ${location}=    Get Location
-    Should Not Contain    ${location}    ${LOGIN_PATH}
+    ${lowercase_location}=    Convert To Lower Case    ${location}
+    Should Not Contain    ${lowercase_location}    ${LOGIN_PATH}
+    Should Not Contain    ${lowercase_location}    password
+    Should Not Contain    ${lowercase_location}    token
+    Wait Until Page Contains Element    xpath=//*[normalize-space()="Logout"]    timeout=10s
+    Reload Page
+    Wait Until Location Does Not Contain    ${LOGIN_PATH}    timeout=10s
+    Wait Until Page Contains Element    xpath=//*[normalize-space()="Logout"]    timeout=10s
 
 Login With Invalid Credentials
     [Documentation]    Confirms an unknown email is rejected with the expected message.
