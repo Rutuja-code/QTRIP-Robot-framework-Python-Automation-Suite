@@ -38,6 +38,8 @@ authorized to test.
 In the current QA-site run, HSTS was present; CSP, `X-Content-Type-Options`,
 and `Referrer-Policy` were not observed. The corresponding header tests report
 those missing headers as failures until the application configures them.
+See [SECURITY-REVIEW.md](SECURITY-REVIEW.md) for the AppSec review findings and
+coverage limitations.
 
 ## Project layout
 
